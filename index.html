@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Dead Simple CRM contact list view" />
+    <meta property="og:image" content="./public/thumbnail.svg" />
+    <link rel="icon" href="./public/thumbnail.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <title>Dead Simple CRM</title>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Dead Simple CRM</p>
+          <h1 id="page-title">Contacts</h1>
+          <p class="lede">
+            A focused contact list for people who want names, companies, and follow-up freshness without CRM bloat.
+          </p>
+        </div>
+        <img class="thumbnail" src="./public/thumbnail.svg" alt="Dead Simple CRM thumbnail" />
+      </section>
+
+      <section class="panel" aria-labelledby="contacts-title">
+        <div class="panel__header">
+          <div>
+            <h2 id="contacts-title">Contact list</h2>
+            <p id="range-text" class="muted" aria-live="polite"></p>
+          </div>
+          <label class="page-size">
+            Rows
+            <select id="page-size" aria-label="Rows per page">
+              <option value="5">5</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><button class="sort-button" data-sort-key="name" type="button">Name <span aria-hidden="true"></span></button></th>
+                <th><button class="sort-button" data-sort-key="email" type="button">Email <span aria-hidden="true"></span></button></th>
+                <th><button class="sort-button" data-sort-key="company" type="button">Company <span aria-hidden="true"></span></button></th>
+                <th><button class="sort-button" data-sort-key="lastUpdated" type="button">Last updated <span aria-hidden="true"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="contacts-body"></tbody>
+          </table>
+        </div>
+
+        <nav class="pagination" aria-label="Contact pagination">
+          <button id="prev-page" type="button">Previous</button>
+          <span id="page-text" class="muted" aria-live="polite"></span>
+          <button id="next-page" type="button">Next</button>
+        </nav>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

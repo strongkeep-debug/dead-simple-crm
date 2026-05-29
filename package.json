@@ -1,0 +1,9 @@
+{
+  "name": "dead-simple-crm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/contact-utils.test.mjs"
+  }
+}
